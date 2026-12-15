@@ -1,0 +1,612 @@
+[
+ {
+  "clean_answer": "程序被划分为若干页，运行程序时，发现主存中没有所要的页面时，产生缺页。",
+  "id": "TERM-07",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "主存",
+      "blank_no": 1,
+      "options": [
+       "辅存",
+       "主存",
+       "高速缓存",
+       "寄存器"
+      ]
+     },
+     {
+      "answer": "缺页",
+      "blank_no": 2,
+      "options": [
+       "溢出",
+       "越界",
+       "缺段",
+       "缺页"
+      ]
+     }
+    ],
+    "cloze_text": "程序被划分为若干页，运行程序时，发现【空1】中没有所要的页面时，产生【空2】。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "主存",
+      "blank_no": 1,
+      "options": [
+       "高速缓存",
+       "辅存",
+       "主存",
+       "寄存器"
+      ]
+     },
+     {
+      "answer": "页面",
+      "blank_no": 2,
+      "options": [
+       "磁道",
+       "扇区",
+       "页面",
+       "页表"
+      ]
+     }
+    ],
+    "cloze_text": "程序被划分为若干页，运行程序时，发现【空1】中没有所要的【空2】时，产生缺页。",
+    "variant_type": "detail_back_half"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "页面",
+      "blank_no": 1,
+      "options": [
+       "页面",
+       "磁道",
+       "扇区",
+       "页表"
+      ]
+     },
+     {
+      "answer": "缺页",
+      "blank_no": 2,
+      "options": [
+       "越界",
+       "缺页",
+       "溢出",
+       "缺段"
+      ]
+     }
+    ],
+    "cloze_text": "程序被划分为若干页，运行程序时，发现主存中没有所要的【空1】时，产生【空2】。",
+    "variant_type": "logic_structure"
+   }
+  ]
+ },
+ {
+  "clean_answer": "用于记录虚地址页号和实地址页号对应关系的表，并记录虚页面调入主存后被安排在其中的位置、使用情况等信息。",
+  "id": "TERM-08",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "虚地址页号",
+      "blank_no": 1,
+      "options": [
+       "页内偏移量",
+       "虚地址页号",
+       "块内偏移量",
+       "指令操作码"
+      ]
+     },
+     {
+      "answer": "虚页面",
+      "blank_no": 2,
+      "options": [
+       "物理块",
+       "页表项",
+       "段基址",
+       "虚页面"
+      ]
+     },
+     {
+      "answer": "主存",
+      "blank_no": 3,
+      "options": [
+       "高速缓存",
+       "主存",
+       "辅存",
+       "寄存器"
+      ]
+     }
+    ],
+    "cloze_text": "用于记录【空1】和实地址页号对应关系的表，并记录【空2】调入【空3】后被安排在其中的位置、使用情况等信息。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "实地址页号",
+      "blank_no": 1,
+      "options": [
+       "页内偏移量",
+       "指令操作码",
+       "实地址页号",
+       "块内偏移量"
+      ]
+     },
+     {
+      "answer": "对应关系",
+      "blank_no": 2,
+      "options": [
+       "对应关系",
+       "大小关系",
+       "包含关系",
+       "先后顺序"
+      ]
+     },
+     {
+      "answer": "使用情况",
+      "blank_no": 3,
+      "options": [
+       "指令条数",
+       "时钟频率",
+       "使用情况",
+       "总线宽度"
+      ]
+     }
+    ],
+    "cloze_text": "用于记录虚地址页号和【空1】【空2】的表，并记录虚页面调入主存后被安排在其中的位置、【空3】等信息。",
+    "variant_type": "logic_structure"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "虚地址页号",
+      "blank_no": 1,
+      "options": [
+       "块内偏移量",
+       "页内偏移量",
+       "指令操作码",
+       "虚地址页号"
+      ]
+     },
+     {
+      "answer": "对应关系",
+      "blank_no": 2,
+      "options": [
+       "包含关系",
+       "对应关系",
+       "大小关系",
+       "先后顺序"
+      ]
+     },
+     {
+      "answer": "主存",
+      "blank_no": 3,
+      "options": [
+       "辅存",
+       "高速缓存",
+       "主存",
+       "寄存器"
+      ]
+     }
+    ],
+    "cloze_text": "用于记录【空1】和实地址页号【空2】的表，并记录虚页面调入【空3】后被安排在其中的位置、使用情况等信息。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "指令直接给出操作数，例如 mov ax, 10。",
+  "id": "TERM-09",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "堆栈",
+       "指令",
+       "主存",
+       "寄存器"
+      ]
+     },
+     {
+      "answer": "操作数",
+      "blank_no": 2,
+      "options": [
+       "有效地址",
+       "偏移地址",
+       "寄存器号",
+       "操作数"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】直接给出【空2】，例如 mov ax, 10。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "操作数",
+      "blank_no": 1,
+      "options": [
+       "操作数",
+       "有效地址",
+       "偏移地址",
+       "寄存器号"
+      ]
+     },
+     {
+      "answer": "10",
+      "blank_no": 2,
+      "options": [
+       "[10]",
+       "bx",
+       "10",
+       "[bx]"
+      ]
+     }
+    ],
+    "cloze_text": "指令直接给出【空1】，例如 mov ax, 【空2】。",
+    "variant_type": "detail_back_half"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "主存",
+       "寄存器",
+       "指令",
+       "堆栈"
+      ]
+     },
+     {
+      "answer": "10",
+      "blank_no": 2,
+      "options": [
+       "[bx]",
+       "10",
+       "[10]",
+       "bx"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】直接给出操作数，例如 mov ax, 【空2】。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "指令给出的地址码是操作数的有效地址，例如 mov ax, [10]。",
+  "id": "TERM-10",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "地址码",
+      "blank_no": 1,
+      "options": [
+       "地址码",
+       "操作码",
+       "状态码",
+       "校验码"
+      ]
+     },
+     {
+      "answer": "操作数",
+      "blank_no": 2,
+      "options": [
+       "微指令",
+       "操作数",
+       "状态字",
+       "控制字"
+      ]
+     },
+     {
+      "answer": "有效地址",
+      "blank_no": 3,
+      "options": [
+       "寄存器号",
+       "逻辑页号",
+       "堆栈指针",
+       "有效地址"
+      ]
+     }
+    ],
+    "cloze_text": "指令给出的【空1】是【空2】的【空3】，例如 mov ax, [10]。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "操作数",
+      "blank_no": 1,
+      "options": [
+       "控制字",
+       "微指令",
+       "操作数",
+       "状态字"
+      ]
+     },
+     {
+      "answer": "[10]",
+      "blank_no": 2,
+      "options": [
+       "10",
+       "bx",
+       "[10]",
+       "[bx]"
+      ]
+     }
+    ],
+    "cloze_text": "指令给出的地址码是【空1】的有效地址，例如 mov ax, 【空2】。",
+    "variant_type": "detail_back_half"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "微指令",
+       "状态字",
+       "指令",
+       "数据字"
+      ]
+     },
+     {
+      "answer": "地址码",
+      "blank_no": 2,
+      "options": [
+       "操作码",
+       "地址码",
+       "校验码",
+       "状态码"
+      ]
+     },
+     {
+      "answer": "有效地址",
+      "blank_no": 3,
+      "options": [
+       "有效地址",
+       "寄存器号",
+       "逻辑页号",
+       "堆栈指针"
+      ]
+     },
+     {
+      "answer": "[10]",
+      "blank_no": 4,
+      "options": [
+       "bx",
+       "10",
+       "[bx]",
+       "[10]"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】给出的【空2】是操作数的【空3】，例如 mov ax, 【空4】。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "指令的地址段给出的是操作数有效地址所在的存储单元的地址，例如 mov ax, b（b=100，操作数在存储单元 100 里面）。",
+  "id": "TERM-11",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "地址段",
+      "blank_no": 1,
+      "options": [
+       "操作码",
+       "地址段",
+       "校验位",
+       "标志位"
+      ]
+     },
+     {
+      "answer": "有效地址",
+      "blank_no": 2,
+      "options": [
+       "有效地址",
+       "实际数值",
+       "寄存器号",
+       "逻辑页号"
+      ]
+     },
+     {
+      "answer": "存储单元",
+      "blank_no": 3,
+      "options": [
+       "运算部件",
+       "存储单元",
+       "控制部件",
+       "输入通道"
+      ]
+     }
+    ],
+    "cloze_text": "指令的【空1】给出的是操作数【空2】所在的【空3】的地址，例如 mov ax, b（b=100，操作数在存储单元 100 里面）。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "微指令",
+       "状态字",
+       "指令",
+       "数据字"
+      ]
+     },
+     {
+      "answer": "操作数",
+      "blank_no": 2,
+      "options": [
+       "控制字",
+       "操作码",
+       "中断号",
+       "操作数"
+      ]
+     },
+     {
+      "answer": "存储单元",
+      "blank_no": 3,
+      "options": [
+       "控制部件",
+       "运算部件",
+       "输入通道",
+       "存储单元"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】的地址段给出的是【空2】有效地址所在的【空3】的地址，例如 mov ax, b（b=100，操作数在存储单元 100 里面）。",
+    "variant_type": "logic_structure"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "数据字",
+       "指令",
+       "微指令",
+       "状态字"
+      ]
+     },
+     {
+      "answer": "地址段",
+      "blank_no": 2,
+      "options": [
+       "校验位",
+       "操作码",
+       "地址段",
+       "标志位"
+      ]
+     },
+     {
+      "answer": "有效地址",
+      "blank_no": 3,
+      "options": [
+       "实际数值",
+       "寄存器号",
+       "逻辑页号",
+       "有效地址"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】的【空2】给出的是操作数【空3】所在的存储单元的地址，例如 mov ax, b（b=100，操作数在存储单元 100 里面）。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "指令中给出操作数的寄存器的编号。",
+  "id": "TERM-12",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "操作数",
+      "blank_no": 1,
+      "options": [
+       "操作数",
+       "操作码",
+       "中断源",
+       "微指令"
+      ]
+     },
+     {
+      "answer": "寄存器",
+      "blank_no": 2,
+      "options": [
+       "运算器",
+       "寄存器",
+       "控制器",
+       "译码器"
+      ]
+     }
+    ],
+    "cloze_text": "指令中给出【空1】的【空2】的编号。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "微指令",
+       "状态字",
+       "数据字",
+       "指令"
+      ]
+     },
+     {
+      "answer": "编号",
+      "blank_no": 2,
+      "options": [
+       "位宽",
+       "容量",
+       "编号",
+       "数量"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】中给出操作数的寄存器的【空2】。",
+    "variant_type": "logic_structure"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令",
+      "blank_no": 1,
+      "options": [
+       "状态字",
+       "指令",
+       "微指令",
+       "数据字"
+      ]
+     },
+     {
+      "answer": "寄存器",
+      "blank_no": 2,
+      "options": [
+       "译码器",
+       "运算器",
+       "控制器",
+       "寄存器"
+      ]
+     },
+     {
+      "answer": "编号",
+      "blank_no": 3,
+      "options": [
+       "编号",
+       "位宽",
+       "容量",
+       "数量"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】中给出操作数的【空2】的【空3】。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ }
+]

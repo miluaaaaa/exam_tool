@@ -1,0 +1,412 @@
+[
+ {
+  "clean_answer": "让两个操作数的阶码相等，使尾数可以相加减。",
+  "id": "TERM-01",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "阶码",
+      "blank_no": 1,
+      "options": [
+       "尾数",
+       "阶码",
+       "符号位",
+       "基数"
+      ]
+     },
+     {
+      "answer": "尾数",
+      "blank_no": 2,
+      "options": [
+       "阶码",
+       "基数",
+       "符号位",
+       "尾数"
+      ]
+     }
+    ],
+    "cloze_text": "让两个操作数的【空1】相等，使【空2】可以相加减。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "操作数",
+      "blank_no": 1,
+      "options": [
+       "操作数",
+       "地址码",
+       "控制字",
+       "指令字"
+      ]
+     },
+     {
+      "answer": "相等",
+      "blank_no": 2,
+      "options": [
+       "互补",
+       "归零",
+       "相等",
+       "取反"
+      ]
+     },
+     {
+      "answer": "相加减",
+      "blank_no": 3,
+      "options": [
+       "相乘除",
+       "规格化",
+       "判溢出",
+       "相加减"
+      ]
+     }
+    ],
+    "cloze_text": "让两个【空1】的阶码【空2】，使尾数可以【空3】。",
+    "variant_type": "logic_structure"
+   }
+  ]
+ },
+ {
+  "clean_answer": "机器数真正的值，即现实中带符号的数。",
+  "id": "TERM-02",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "机器数",
+      "blank_no": 1,
+      "options": [
+       "指令字",
+       "机器数",
+       "控制字",
+       "地址码"
+      ]
+     },
+     {
+      "answer": "带符号",
+      "blank_no": 2,
+      "options": [
+       "无符号",
+       "单字节",
+       "带符号",
+       "单精度"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】真正的值，即现实中【空2】的数。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "真正的值",
+      "blank_no": 1,
+      "options": [
+       "真正的值",
+       "阶码的值",
+       "尾数的值",
+       "符号位的值"
+      ]
+     },
+     {
+      "answer": "现实中",
+      "blank_no": 2,
+      "options": [
+       "寄存器中",
+       "主存中",
+       "现实中",
+       "总线中"
+      ]
+     }
+    ],
+    "cloze_text": "机器数【空1】，即【空2】带符号的数。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "用 0 和 1 编码的计算机内部的 01 序列，即数字在计算机中的表示。",
+  "id": "TERM-03",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "编码",
+      "blank_no": 1,
+      "options": [
+       "译码",
+       "编码",
+       "校验",
+       "寻址"
+      ]
+     },
+     {
+      "answer": "01 序列",
+      "blank_no": 2,
+      "options": [
+       "模拟信号",
+       "汇编助记符",
+       "01 序列",
+       "十进制串"
+      ]
+     }
+    ],
+    "cloze_text": "用 0 和 1 【空1】的计算机内部的 【空2】，即数字在计算机中的表示。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "数字",
+      "blank_no": 1,
+      "options": [
+       "指令",
+       "数字",
+       "字符",
+       "中断"
+      ]
+     },
+     {
+      "answer": "表示",
+      "blank_no": 2,
+      "options": [
+       "译码",
+       "寻址",
+       "调度",
+       "表示"
+      ]
+     }
+    ],
+    "cloze_text": "用 0 和 1 编码的计算机内部的 01 序列，即【空1】在计算机中的【空2】。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "数据通路的宽度，即计算机一次能够处理的二进制位数。",
+  "id": "TERM-04",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "数据通路",
+      "blank_no": 1,
+      "options": [
+       "地址总线",
+       "存储单元",
+       "数据通路",
+       "指令编码"
+      ]
+     },
+     {
+      "answer": "二进制位数",
+      "blank_no": 2,
+      "options": [
+       "十进制位数",
+       "二进制位数",
+       "字节地址数",
+       "内存单元数"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】的宽度，即计算机一次能够处理的【空2】。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "宽度",
+      "blank_no": 1,
+      "options": [
+       "长度",
+       "频率",
+       "深度",
+       "宽度"
+      ]
+     },
+     {
+      "answer": "一次",
+      "blank_no": 2,
+      "options": [
+       "一次",
+       "每秒",
+       "累计",
+       "平均"
+      ]
+     }
+    ],
+    "cloze_text": "数据通路的【空1】，即计算机【空2】能够处理的二进制位数。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "CPU 内部数据流经的路径以及路径上的部件（数据运算、存储和传送的相关部件）。",
+  "id": "TERM-05",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "CPU",
+      "blank_no": 1,
+      "options": [
+       "主存",
+       "CPU",
+       "Cache",
+       "ROM"
+      ]
+     },
+     {
+      "answer": "流经",
+      "blank_no": 2,
+      "options": [
+       "译码",
+       "寻址",
+       "流经",
+       "校验"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】 内部数据【空2】的路径以及路径上的部件（数据运算、存储和传送的相关部件）。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "运算",
+      "blank_no": 1,
+      "options": [
+       "运算",
+       "译码",
+       "取指",
+       "调度"
+      ]
+     },
+     {
+      "answer": "存储",
+      "blank_no": 2,
+      "options": [
+       "中断",
+       "仲裁",
+       "映射",
+       "存储"
+      ]
+     },
+     {
+      "answer": "传送",
+      "blank_no": 3,
+      "options": [
+       "编译",
+       "传送",
+       "寻址",
+       "分页"
+      ]
+     }
+    ],
+    "cloze_text": "CPU 内部数据流经的路径以及路径上的部件（数据【空1】、【空2】和【空3】的相关部件）。",
+    "variant_type": "function_effect"
+   }
+  ]
+ },
+ {
+  "clean_answer": "避免多道程序相互干扰，防止某程序出错而破坏其他程序的正确性或不合法地访问其他程序或数据区。",
+  "id": "TERM-06",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "多道程序",
+      "blank_no": 1,
+      "options": [
+       "单道程序",
+       "微程序",
+       "多道程序",
+       "引导程序"
+      ]
+     },
+     {
+      "answer": "正确性",
+      "blank_no": 2,
+      "options": [
+       "局部性",
+       "正确性",
+       "并发性",
+       "透明性"
+      ]
+     },
+     {
+      "answer": "数据区",
+      "blank_no": 3,
+      "options": [
+       "运算器",
+       "译码器",
+       "累加器",
+       "数据区"
+      ]
+     }
+    ],
+    "cloze_text": "避免【空1】相互干扰，防止某程序出错而破坏其他程序的【空2】或不合法地访问其他程序或【空3】。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "相互干扰",
+      "blank_no": 1,
+      "options": [
+       "相互干扰",
+       "串行执行",
+       "静态分配",
+       "分时复用"
+      ]
+     },
+     {
+      "answer": "出错",
+      "blank_no": 2,
+      "options": [
+       "挂起",
+       "阻塞",
+       "出错",
+       "退出"
+      ]
+     }
+    ],
+    "cloze_text": "避免多道程序【空1】，防止某程序【空2】而破坏其他程序的正确性或不合法地访问其他程序或数据区。",
+    "variant_type": "logic_structure"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "破坏",
+      "blank_no": 1,
+      "options": [
+       "保护",
+       "映射",
+       "破坏",
+       "恢复"
+      ]
+     },
+     {
+      "answer": "访问",
+      "blank_no": 2,
+      "options": [
+       "编译",
+       "访问",
+       "调度",
+       "翻译"
+      ]
+     }
+    ],
+    "cloze_text": "防止某程序出错而【空1】其他程序的正确性或不合法地【空2】其他程序或数据区。",
+    "variant_type": "detail_back_half"
+   }
+  ]
+ }
+]

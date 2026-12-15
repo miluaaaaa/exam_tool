@@ -1,0 +1,520 @@
+[
+ {
+  "clean_answer": "所有中断的中断服务程序（中断向量）入口地址构成一个表。",
+  "id": "TERM-19",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "中断服务程序",
+      "blank_no": 1,
+      "options": [
+       "系统引导程序",
+       "中断服务程序",
+       "进程调度程序",
+       "内存管理程序"
+      ]
+     },
+     {
+      "answer": "入口地址",
+      "blank_no": 2,
+      "options": [
+       "返回地址",
+       "断点地址",
+       "入口地址",
+       "有效地址"
+      ]
+     }
+    ],
+    "cloze_text": "所有中断的【空1】（中断向量）【空2】构成一个表。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "中断向量",
+      "blank_no": 1,
+      "options": [
+       "中断类型号",
+       "中断屏蔽字",
+       "中断隐指令",
+       "中断向量"
+      ]
+     },
+     {
+      "answer": "入口地址",
+      "blank_no": 2,
+      "options": [
+       "入口地址",
+       "有效地址",
+       "返回地址",
+       "断点地址"
+      ]
+     }
+    ],
+    "cloze_text": "所有中断的中断服务程序（【空1】）【空2】构成一个表。",
+    "variant_type": "detail_back_half"
+   }
+  ]
+ },
+ {
+  "clean_answer": "中断向量表或中断向量跳转表中每个表项所在的内存地址。",
+  "id": "TERM-20",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "中断向量表",
+      "blank_no": 1,
+      "options": [
+       "页面映射表",
+       "中断向量表",
+       "地址变换表",
+       "设备分配表"
+      ]
+     },
+     {
+      "answer": "中断向量跳转表",
+      "blank_no": 2,
+      "options": [
+       "高速缓存标签表",
+       "虚拟地址映射表",
+       "中断向量跳转表",
+       "设备状态控制表"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】或【空2】中每个表项所在的内存地址。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "表项",
+      "blank_no": 1,
+      "options": [
+       "表项",
+       "页框",
+       "块号",
+       "字段"
+      ]
+     },
+     {
+      "answer": "内存地址",
+      "blank_no": 2,
+      "options": [
+       "微存地址",
+       "端口编号",
+       "物理页号",
+       "内存地址"
+      ]
+     }
+    ],
+    "cloze_text": "中断向量表或中断向量跳转表中每个【空1】所在的【空2】。",
+    "variant_type": "detail_back_half"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "中断向量表",
+      "blank_no": 1,
+      "options": [
+       "地址变换表",
+       "设备分配表",
+       "中断向量表",
+       "页面映射表"
+      ]
+     },
+     {
+      "answer": "表项",
+      "blank_no": 2,
+      "options": [
+       "字段",
+       "表项",
+       "页框",
+       "块号"
+      ]
+     },
+     {
+      "answer": "内存地址",
+      "blank_no": 3,
+      "options": [
+       "物理页号",
+       "微存地址",
+       "内存地址",
+       "端口编号"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】或中断向量跳转表中每个【空2】所在的【空3】。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "一个功能部件同时被多条指令使用的现象。",
+  "id": "TERM-21",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "功能部件",
+      "blank_no": 1,
+      "options": [
+       "控制信号",
+       "功能部件",
+       "时钟周期",
+       "微指令字"
+      ]
+     },
+     {
+      "answer": "多条指令",
+      "blank_no": 2,
+      "options": [
+       "单条指令",
+       "停机指令",
+       "多条指令",
+       "空操作指令"
+      ]
+     }
+    ],
+    "cloze_text": "一个【空1】同时被【空2】使用的现象。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "功能部件",
+      "blank_no": 1,
+      "options": [
+       "时钟周期",
+       "微指令字",
+       "控制信号",
+       "功能部件"
+      ]
+     },
+     {
+      "answer": "同时",
+      "blank_no": 2,
+      "options": [
+       "同时",
+       "依次",
+       "交替",
+       "分时"
+      ]
+     }
+    ],
+    "cloze_text": "一个【空1】【空2】被多条指令使用的现象。",
+    "variant_type": "logic_structure"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "同时",
+      "blank_no": 1,
+      "options": [
+       "交替",
+       "同时",
+       "分时",
+       "依次"
+      ]
+     },
+     {
+      "answer": "多条指令",
+      "blank_no": 2,
+      "options": [
+       "空操作指令",
+       "单条指令",
+       "停机指令",
+       "多条指令"
+      ]
+     }
+    ],
+    "cloze_text": "一个功能部件【空1】被【空2】使用的现象。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "在指令流水线中，后面指令用到前面指令的结果数据时，该结果尚未产生。",
+  "id": "TERM-22",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "指令流水线",
+      "blank_no": 1,
+      "options": [
+       "单周期通路",
+       "虚拟存储器",
+       "指令流水线",
+       "中断控制器"
+      ]
+     },
+     {
+      "answer": "结果数据",
+      "blank_no": 2,
+      "options": [
+       "操作码段",
+       "指令字长",
+       "寻址方式",
+       "结果数据"
+      ]
+     }
+    ],
+    "cloze_text": "在【空1】中，后面指令用到前面指令的【空2】时，该结果尚未产生。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "后面指令",
+      "blank_no": 1,
+      "options": [
+       "后面指令",
+       "前面指令",
+       "无关指令",
+       "停机指令"
+      ]
+     },
+     {
+      "answer": "前面指令",
+      "blank_no": 2,
+      "options": [
+       "后面指令",
+       "独立指令",
+       "前面指令",
+       "停机指令"
+      ]
+     }
+    ],
+    "cloze_text": "在指令流水线中，【空1】用到【空2】的结果数据时，该结果尚未产生。",
+    "variant_type": "logic_structure"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令流水线",
+      "blank_no": 1,
+      "options": [
+       "中断控制器",
+       "指令流水线",
+       "单周期通路",
+       "虚拟存储器"
+      ]
+     },
+     {
+      "answer": "后面指令",
+      "blank_no": 2,
+      "options": [
+       "停机指令",
+       "无关指令",
+       "前面指令",
+       "后面指令"
+      ]
+     },
+     {
+      "answer": "结果数据",
+      "blank_no": 3,
+      "options": [
+       "寻址方式",
+       "结果数据",
+       "操作码段",
+       "指令字长"
+      ]
+     }
+    ],
+    "cloze_text": "在【空1】中，【空2】用到前面指令的【空3】时，该结果尚未产生。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ },
+ {
+  "clean_answer": "指令执行顺序改变而引起的流水线阻塞现象。",
+  "id": "TERM-23",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "执行顺序",
+      "blank_no": 1,
+      "options": [
+       "操作类型",
+       "执行顺序",
+       "数据格式",
+       "寻址方式"
+      ]
+     },
+     {
+      "answer": "流水线阻塞",
+      "blank_no": 2,
+      "options": [
+       "流水线加速",
+       "寄存器溢出",
+       "存储器越界",
+       "流水线阻塞"
+      ]
+     }
+    ],
+    "cloze_text": "指令【空1】改变而引起的【空2】现象。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "指令执行顺序",
+      "blank_no": 1,
+      "options": [
+       "指令执行顺序",
+       "指令寻址方式",
+       "指令操作类型",
+       "指令编码格式"
+      ]
+     },
+     {
+      "answer": "阻塞现象",
+      "blank_no": 2,
+      "options": [
+       "加速现象",
+       "阻塞现象",
+       "重叠现象",
+       "预取现象"
+      ]
+     }
+    ],
+    "cloze_text": "【空1】改变而引起的流水线【空2】。",
+    "variant_type": "function_effect"
+   }
+  ]
+ },
+ {
+  "clean_answer": "直接依靠硬件系统来控制主存与外设之间的数据传送，传送期间无需 CPU 干预，传送结束后用中断方式通知 CPU。",
+  "id": "TERM-24",
+  "keep": true,
+  "variants": [
+   {
+    "blanks": [
+     {
+      "answer": "硬件系统",
+      "blank_no": 1,
+      "options": [
+       "操作系统",
+       "中断程序",
+       "硬件系统",
+       "驱动程序"
+      ]
+     },
+     {
+      "answer": "主存",
+      "blank_no": 2,
+      "options": [
+       "主存",
+       "运算器",
+       "控制器",
+       "译码器"
+      ]
+     },
+     {
+      "answer": "外设",
+      "blank_no": 3,
+      "options": [
+       "总线",
+       "ALU",
+       "堆栈",
+       "外设"
+      ]
+     }
+    ],
+    "cloze_text": "直接依靠【空1】来控制【空2】与【空3】之间的数据传送，传送期间无需 CPU 干预，传送结束后用中断方式通知 CPU。",
+    "variant_type": "core_terms"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "数据传送",
+      "blank_no": 1,
+      "options": [
+       "指令译码",
+       "数据传送",
+       "地址映射",
+       "算术运算"
+      ]
+     },
+     {
+      "answer": "CPU",
+      "blank_no": 2,
+      "options": [
+       "DMA 控制器",
+       "接口电路",
+       "CPU",
+       "主存控制器"
+      ]
+     },
+     {
+      "answer": "中断方式",
+      "blank_no": 3,
+      "options": [
+       "程序查询",
+       "无条件传送",
+       "周期窃取",
+       "中断方式"
+      ]
+     }
+    ],
+    "cloze_text": "直接依靠硬件系统来控制主存与外设之间的【空1】，传送期间无需 【空2】 干预，传送结束后用【空3】通知 CPU。",
+    "variant_type": "detail_back_half"
+   },
+   {
+    "blanks": [
+     {
+      "answer": "硬件系统",
+      "blank_no": 1,
+      "options": [
+       "中断程序",
+       "硬件系统",
+       "驱动程序",
+       "操作系统"
+      ]
+     },
+     {
+      "answer": "数据传送",
+      "blank_no": 2,
+      "options": [
+       "地址映射",
+       "算术运算",
+       "指令译码",
+       "数据传送"
+      ]
+     },
+     {
+      "answer": "CPU",
+      "blank_no": 3,
+      "options": [
+       "CPU",
+       "接口电路",
+       "主存控制器",
+       "DMA 控制器"
+      ]
+     },
+     {
+      "answer": "中断方式",
+      "blank_no": 4,
+      "options": [
+       "无条件传送",
+       "中断方式",
+       "周期窃取",
+       "程序查询"
+      ]
+     }
+    ],
+    "cloze_text": "直接依靠【空1】来控制主存与外设之间的【空2】，传送期间无需 【空3】 干预，传送结束后用【空4】通知 CPU。",
+    "variant_type": "exam_mixed"
+   }
+  ]
+ }
+]
