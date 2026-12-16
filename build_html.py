@@ -663,11 +663,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .kbd-help td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
     .kbd-help kbd { border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-family: inherit; }
     .auto-next { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: .85rem; color: var(--ok); font-weight: 600; }
+    .auto-next.warn { color: var(--warn); }
     .auto-next .btn { padding: 4px 10px; font-size: .8rem; margin-left: auto; }
     .auto-next-track { width: 64px; height: 6px; border-radius: 3px; background: var(--ok-soft); overflow: hidden; flex-shrink: 0; }
+    .auto-next.warn .auto-next-track { background: var(--warn-soft); }
     .auto-next-fill { height: 100%; width: 100%; background: var(--ok); transform-origin: left; animation: autoNext linear forwards; }
+    .auto-next.warn .auto-next-fill { background: var(--warn); }
     @keyframes autoNext { from { transform: scaleX(0); } to { transform: scaleX(1); } }
     @media (prefers-reduced-motion: reduce) { .auto-next-fill { animation-duration: 1500ms !important; } }
+
+    /* ===== Mobile cloze: fit one screen, no manual scrolling ===== */
+    html[data-view="mobile"] .micro-stem { max-height: 46dvh; padding: 10px; scroll-behavior: smooth; }
+    html[data-view="mobile"] .micro-stem .q-meta { margin-bottom: 4px; }
+    html[data-view="mobile"] .micro-stem .q-meta .pill { font-size: .7rem; padding: 1px 7px; }
+    html[data-view="mobile"] .micro-stem .q-stem { font-size: .95rem !important; margin: 4px 0 8px !important; line-height: 1.5; }
+    html[data-view="mobile"] .micro-stem .cloze-passage { font-size: .86rem; line-height: 1.7; padding: 8px 10px; }
+    html[data-view="mobile"] .micro-stem .cloze-passage [data-bidx] { padding: 0 6px; }
+    html[data-view="mobile"] .micro-choice { padding: 10px; gap: 8px; }
+    html[data-view="mobile"] .micro-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    html[data-view="mobile"] .micro-opt { min-height: 44px; padding: 8px 10px; font-size: .9rem; line-height: 1.35; }
+    html[data-view="mobile"] .cloze-hint { display: none; }
+    html[data-view="mobile"] body { overflow-x: hidden; }
+    html[data-view="mobile"] main, html[data-view="mobile"] .panel, html[data-view="mobile"] .card,
+    html[data-view="mobile"] .micro-layout > * { min-width: 0; max-width: 100%; }
+    html[data-view="mobile"] #panel-cloze .toolbar { display: grid !important; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+    html[data-view="mobile"] #panel-cloze .toolbar select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+    html[data-view="mobile"] #panel-cloze .toolbar .pill { grid-column: 1 / -1; }
+    html[data-view="mobile"] .header-inner { flex-wrap: nowrap; }
+    html[data-view="mobile"] .brand { min-width: 0; white-space: nowrap; overflow: hidden; }
+    html[data-view="mobile"] .micro-choice .q-footer { margin-top: 2px !important; }
 
     /* ===== Desktop polish ===== */
     html[data-view="desktop"] main { max-width: 1440px; margin-top: 18px; }
@@ -1564,7 +1588,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div>应填入：<b>${escapeHtml(curB.answer)}</b></div>
             ${!isOk ? `<div>你的选择：${escapeHtml(selected)}</div>` : ""}
           </div>`
-        : `<div style="font-size:0.86rem;color:var(--muted)">点击一个选项立即判定对错；全部空完成后自动保存记录。</div>`;
+        : `<div class="cloze-hint" style="font-size:0.86rem;color:var(--muted)">点击一个选项立即判定对错；全部空完成后自动保存记录。</div>`;
 
       const summaryHtml = allDone ? (() => {
         const okCnt = blanks.filter(b => curSelections[b.blank_no] === b.answer).length;
@@ -1619,6 +1643,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       `;
 
+      focusClozeBlank(stage);
       stage.querySelectorAll("[data-bidx]").forEach(el => {
         el.onclick = () => { curBlankIdx = parseInt(el.dataset.bidx, 10); renderCloze(); };
       });
@@ -1661,14 +1686,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 }
               }, blankOk ? 420 : 1100);
             }
-          } else if (allOkNow && clozeIdx < clozePool.length - 1) {
-            const ADV_MS = 1500;
+          } else if (clozeIdx < clozePool.length - 1) {
+            const ADV_MS = allOkNow ? 1500 : 2500;
             const footer = stage.querySelector(".q-footer");
             if (footer) {
               const bar = document.createElement("div");
-              bar.className = "auto-next";
+              bar.className = allOkNow ? "auto-next" : "auto-next warn";
+              const msg = allOkNow ? "全部正确，1.5s 后进入下一题" : "已完成（有错空），2.5s 后进入下一题";
               bar.innerHTML = `<div class="auto-next-track"><div class="auto-next-fill" style="animation-duration:${ADV_MS}ms"></div></div>
-                <span>全部正确，即将进入下一题</span><button class="btn" type="button">停留本题</button>`;
+                <span>${msg}</span><button class="btn" type="button">停留本题</button>`;
               footer.parentNode.insertBefore(bar, footer);
               bar.querySelector("button").onclick = () => { clearClozeTimer(); bar.remove(); };
             }
@@ -1751,6 +1777,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     document.getElementById("browseSearch").oninput = renderBrowse;
     document.getElementById("browseType").onchange = renderBrowse;
+
+    // ===== Keep the current blank + options on screen (mobile) =====
+    function focusClozeBlank(stage) {
+      if (document.documentElement.getAttribute("data-view") !== "mobile") return;
+      requestAnimationFrame(() => {
+        const box = stage.querySelector(".micro-stem");
+        const blank = box && box.querySelector(".cloze-passage [data-bidx].active");
+        if (box && blank) {
+          const br = blank.getBoundingClientRect(), cr = box.getBoundingClientRect();
+          const target = box.scrollTop + (br.top - cr.top) - (box.clientHeight - br.height) / 2;
+          box.scrollTop = Math.max(0, target);
+        }
+        // align the whole cloze area right under the sticky header
+        const layout = stage.querySelector(".micro-layout");
+        const header = document.querySelector("header");
+        if (layout) {
+          const top = layout.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 6;
+          if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
+      });
+    }
 
     // ===== Drag-down to close bottom sheets (mobile) =====
     function enableSheetDrag(el) {
