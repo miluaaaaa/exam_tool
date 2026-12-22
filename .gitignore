@@ -2,8 +2,13 @@
 *.zip
 ref_system/
 期末复习_刷题工具/
+期末/
+课程ppt/
 coa_sources/
 coa_webapp/cloze_multivariant.json
+coa_webapp/washed_explanations_cache.jsonl
+import_school_qimo.py
+import_ppt_questions.py
 gemini-coa-final-review.*
 exam.md
 __pycache__/

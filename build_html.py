@@ -1081,6 +1081,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     function escapeHtml(s) {
       return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
+    function formatMathHtml(s) {
+      return escapeHtml(s).replace(/([0-9A-Za-z\)])\^(-?\d+|-[a-zA-Z]|[nk]\s*[-+]\s*\d+|[nk])/g, "$1<sup>$2</sup>");
+    }
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -1123,8 +1126,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     // ==================== 1. CHOICE ====================
     const chapters = [...new Set(DATA.choices.map(q => q.chapter))];
+    const schoolChoiceCnt = DATA.choices.filter(q => q.school_focus).length;
     const chapterSel = document.getElementById("filterChapter");
-    chapterSel.innerHTML = `<option value="all">全部章节（${DATA.choices.length}题）</option>` +
+    chapterSel.innerHTML =
+      (schoolChoiceCnt ? `<option value="school_focus">⭐ 本校期末重点（${schoolChoiceCnt}题）</option>` : "") +
+      `<option value="all">全部章节（${DATA.choices.length}题）</option>` +
       chapters.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}（${DATA.choices.filter(q=>q.chapter===c).length}）</option>`).join("");
 
     let choicePool = [];
@@ -1134,7 +1140,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const ch = chapterSel.value;
       const mode = document.getElementById("filterMode").value;
       const order = document.getElementById("filterOrder").value;
-      let list = DATA.choices.filter(q => ch === "all" || q.chapter === ch);
+      let list = DATA.choices.filter(q => ch === "all" || (ch === "school_focus" ? !!q.school_focus : q.chapter === ch));
       if (mode === "unseen") list = list.filter(q => !state.answers[q.id]);
       if (mode === "wrong") list = list.filter(q => state.wrongs[q.id]);
       if (mode === "star") list = list.filter(q => state.stars[q.id]);
@@ -1187,13 +1193,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           else if (k === rec.choice && k !== q.answer) cls += " wrong";
         }
         return `<button class="${cls}" data-opt="${k}" ${rec ? "disabled" : ""}>
-          <span class="opt-key">${k}</span><span>${escapeHtml(v)}</span>
+          <span class="opt-key">${k}</span><span>${formatMathHtml(v)}</span>
         </button>`;
       }).join("");
 
       const explainHtml = rec ? `<div class="explain-box">
         <div style="margin-bottom:6px">${rec.correct ? `<span class="pill pill-ok">回答正确</span>` : `<span class="pill pill-bad">回答错误 · 正确答案 ${q.answer}</span>`}</div>
-        <div>${q.explanation ? escapeHtml(q.explanation) : "标准答案：" + q.answer}</div>
+        <div>${q.explanation ? formatMathHtml(q.explanation) : "标准答案：" + q.answer}</div>
       </div>` : "";
 
       stage.innerHTML = `
@@ -1209,7 +1215,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <button class="btn ${isStar ? "btn-warn" : ""}" id="btnStar">${isStar ? "★ 已收藏" : "☆ 收藏"}</button>
           </div>
         </div>
-        <div class="q-stem">${escapeHtml(q.stem)}</div>
+        <div class="q-stem">${formatMathHtml(q.stem)}</div>
         <div class="options">${optsHtml}</div>
         ${explainHtml}
         <div class="q-footer">
@@ -1291,32 +1297,59 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     // ==================== 1b. RANDOM 25 CHOICE ====================
     const r25ChapterSel = document.getElementById("r25Chapter");
-    r25ChapterSel.innerHTML = `<option value="all">全部章节（${DATA.choices.length}题）</option>` +
+    r25ChapterSel.innerHTML =
+      (schoolChoiceCnt ? `<option value="school_focus">⭐ 本校期末重点（${schoolChoiceCnt}题）</option>` : "") +
+      `<option value="all">全部章节（${DATA.choices.length}题）</option>` +
       chapters.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}（${DATA.choices.filter(q=>q.chapter===c).length}）</option>`).join("");
 
     let r25Pool = [];
     let r25Idx = 0;
     let r25Answers = {}; // index -> { choice, correct }
     let r25AdvanceTimer = null;
+    let r25OverlapIds = new Set();
 
     function drawRandom25() {
       if (r25AdvanceTimer) { clearTimeout(r25AdvanceTimer); r25AdvanceTimer = null; }
       const ch = r25ChapterSel.value;
       const src = document.getElementById("r25Source").value;
-      const base = DATA.choices.filter(q => ch === "all" || q.chapter === ch);
-      const TARGET = 25;
-      let picked = [];
+      const base = DATA.choices.filter(q => ch === "all" || (ch === "school_focus" ? !!q.school_focus : q.chapter === ch));
+      const TARGET = Math.min(25, base.length);
+
+      // Guaranteed intersection with previous 25-question set (5 questions, prioritizing previous-round wrongs)
+      const prevIds = Array.isArray(state.r25PrevIds) ? state.r25PrevIds : [];
+      const prevSet = new Set(prevIds);
+      const prevWrongSet = new Set(
+        r25Pool.map((q, i) => (r25Answers[i] && !r25Answers[i].correct ? q.id : null)).filter(Boolean)
+      );
+      const prevInBase = base.filter(q => prevSet.has(q.id));
+      const overlapTarget = prevInBase.length
+        ? Math.min(5, Math.max(1, Math.floor(TARGET / 5)), prevInBase.length)
+        : 0;
+      const prevWrongs = shuffle(prevInBase.filter(q => prevWrongSet.has(q.id)));
+      const prevOthers = shuffle(prevInBase.filter(q => !prevWrongSet.has(q.id)));
+      const carry = prevWrongs.concat(prevOthers).slice(0, overlapTarget);
+      const carrySet = new Set(carry.map(q => q.id));
+
+      const restBase = base.filter(q => !carrySet.has(q.id));
+      const needFresh = Math.max(0, TARGET - carry.length);
+      let fresh = [];
       if (src === "unseen_first") {
-        const unseen = shuffle(base.filter(q => !state.answers[q.id]));
-        const seen = shuffle(base.filter(q => state.answers[q.id]));
-        picked = unseen.concat(seen).slice(0, TARGET);
+        const unseen = shuffle(restBase.filter(q => !state.answers[q.id]));
+        const seen = shuffle(restBase.filter(q => state.answers[q.id]));
+        fresh = unseen.concat(seen).slice(0, needFresh);
       } else if (src === "wrong_first") {
-        const wrong = shuffle(base.filter(q => state.wrongs[q.id]));
-        const rest = shuffle(base.filter(q => !state.wrongs[q.id]));
-        picked = wrong.concat(rest).slice(0, TARGET);
+        const wrong = shuffle(restBase.filter(q => state.wrongs[q.id]));
+        const rest = shuffle(restBase.filter(q => !state.wrongs[q.id]));
+        fresh = wrong.concat(rest).slice(0, needFresh);
       } else {
-        picked = shuffle(base).slice(0, TARGET);
+        fresh = shuffle(restBase).slice(0, needFresh);
       }
+
+      const picked = shuffle(carry.concat(fresh));
+      r25OverlapIds = new Set(picked.filter(q => prevSet.has(q.id)).map(q => q.id));
+      state.r25PrevIds = picked.map(q => q.id);
+      saveState();
+
       r25Pool = picked;
       r25Idx = 0;
       r25Answers = {};
@@ -1362,7 +1395,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const okCnt = answeredKeys.filter(k => r25Answers[k].correct).length;
       const acc = answeredCnt ? Math.round((okCnt / answeredCnt) * 100) : 0;
 
-      info.textContent = `第 ${r25Idx + 1} / ${total} 题`;
+      info.textContent = `第 ${r25Idx + 1} / ${total} 题${r25OverlapIds.size ? ` · 含上套 ${r25OverlapIds.size} 题` : ""}`;
       scoreInfo.textContent = `已答 ${answeredCnt}/${total} · 对 ${okCnt} (${acc}%)`;
       scoreInfo.className = "pill " + (answeredCnt === total ? (acc >= 80 ? "pill-ok" : "pill-warn") : "");
       const mR25 = document.getElementById("r25MobileInfo");
@@ -1394,19 +1427,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           else if (k === rec.choice && k !== q.answer) cls += " wrong";
         }
         return `<button class="${cls}" data-opt="${k}" ${rec ? "disabled" : ""}>
-          <span class="opt-key">${k}</span><span>${escapeHtml(v)}</span>
+          <span class="opt-key">${k}</span><span>${formatMathHtml(v)}</span>
         </button>`;
       }).join("");
 
       const explainHtml = rec ? `<div class="explain-box">
         <div style="margin-bottom:6px">${rec.correct ? `<span class="pill pill-ok">回答正确</span>` : `<span class="pill pill-bad">回答错误 · 正确答案 ${q.answer}</span>`}</div>
-        <div>${q.explanation ? escapeHtml(q.explanation) : "标准答案：" + q.answer}</div>
+        <div>${q.explanation ? formatMathHtml(q.explanation) : "标准答案：" + q.answer}</div>
       </div>` : "";
 
       stage.innerHTML = `
         <div class="q-meta">
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <span class="pill pill-primary">随机第 ${r25Idx + 1} 题</span>
+            ${r25OverlapIds.has(q.id) ? `<span class="pill pill-warn">🔁 上套复现</span>` : ""}
             <span class="pill">${escapeHtml(q.chapter)}</span>
             <span class="pill">${escapeHtml(q.id)}</span>
             ${q.year ? `<span class="pill">${q.year}年</span>` : ""}
@@ -1417,7 +1451,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <button class="btn ${isStar ? "btn-warn" : ""}" id="btnR25Star">${isStar ? "★ 已收藏" : "☆ 收藏"}</button>
           </div>
         </div>
-        <div class="q-stem">${escapeHtml(q.stem)}</div>
+        <div class="q-stem">${formatMathHtml(q.stem)}</div>
         <div class="options">${optsHtml}</div>
         ${explainHtml}
         <div class="q-footer">
@@ -1478,10 +1512,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     let curBlankIdx = 0;
     let curSelections = {}; // blank_no -> chosen string
 
+    const clozeTypeSel = document.getElementById("clozeType");
+    const schoolClozeCnt = DATA.cloze.filter(x => x.school_focus).length;
+    const clozeTypes = [...new Set(DATA.cloze.map(x => x.type))];
+    clozeTypeSel.innerHTML =
+      (schoolClozeCnt ? `<option value="school_focus">⭐ 本校期末重点（${schoolClozeCnt}）</option>` : "") +
+      `<option value="all">全部（${DATA.cloze.length}题）</option>` +
+      clozeTypes.map(t => `<option value="${escapeHtml(t)}">仅${escapeHtml(t)}（${DATA.cloze.filter(x => x.type === t).length}）</option>`).join("");
+
     function refreshClozePool(doShuffle = false) {
       const tp = document.getElementById("clozeType").value;
       const md = document.getElementById("clozeMode").value;
-      let list = DATA.cloze.filter(x => tp === "all" || x.type === tp);
+      let list = DATA.cloze.filter(x => tp === "all" || (tp === "school_focus" ? !!x.school_focus : x.type === tp));
       if (md === "smart") {
         const wrongBucket = list.filter(x => state.clozeWrongs[x.id]);
         const unseenBucket = list.filter(x => !state.clozeWrongs[x.id] && !state.clozeDone[x.id]);
