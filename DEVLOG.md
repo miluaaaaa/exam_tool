@@ -1,6 +1,6 @@
 # exam_tool 开发日志
 
-计算机组成原理（COA）期末刷题单页应用。线上地址：https://coa-exam.pages.dev/
+计算机组成原理（COA）期末刷题单页应用。
 
 所有时间为北京时间（UTC+8）。
 
@@ -20,7 +20,7 @@
 
 功能面板：选择题刷题、随机抽 25 题、简答填空选择、蜂考速通知识点、全库检索；支持错题记录、收藏、导出/导入进度、深色模式、键盘快捷键。
 
-发布：Cloudflare Pages Direct Upload（项目名 `coa-exam`）。
+发布：支持直接部署到任意静态托管平台（如 Cloudflare Pages / GitHub Pages）。
 
 ## 2026-12-15 晚 · 手机/电脑双端路由
 
